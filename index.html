@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Hub - Personal Website</title>
+
+    
+</head>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Üniversite Not Hesaplayıcı</title>
+    
+    <!-- Main Template CSS File -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Render All Elements Normally -->
+    <link rel="stylesheet" href="normalize.css">
+    <!--Font Awesome Library-->
+    <link rel="stylesheet" href="css/all.min.css">
+    <!--Google Fonts-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Start Header -->
+    <header class="header">
+        <div class="container">
+            <a href="#home" class="logo-link">
+                <img class="logo" src="images/logo-study.png" alt="Site Logo">
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Ana Sayfa</a></li>
+                    <li><a href="#calculator">Hesaplayıcı</a></li>
+                    <li><a href="#courses">Derslerim</a></li>
+                    <li><a href="#scale">Harf Notları</a></li>
+                </ul>
+            </nav>
+            <button id="theme-btn" type="button">Koyu Mod</button>
+        </div>
+    </header>
+
+    <!-- Start Main Content -->
+    <main>
+
+        <!-- Start Landing Section -->
+        <section id="home" class="landing">
+            <div class="intro-text">
+                <h1>Üniversite Not Hesaplayıcı</h1>
+                <p>Kısa sınav, vize ve final notlarınızı girerek ders ortalamanızı, harf notunuzu ve geçmek için gereken final puanını anında hesaplayın.</p>
+                <a href="#calculator" class="cta-btn">Hesaplamaya Başla</a>
+            </div>
+        </section>
+
+        <!-- Start Calculator Section -->
+        <section id="calculator" class="section">
+            <div class="container">
+                <h2 class="section-title">Vize &amp; Final Hesapla</h2>
+
+                <form id="grade-form" class="calc-form">
+                    <label for="course-name">Ders Adı:</label>
+                    <input type="text" id="course-name" placeholder="Örn: İnternet Programlama" required>
+
+                    <label for="vize-score">Vize Notu &amp; Oranı (%):</label>
+                    <div class="input-row">
+                        <input type="text" inputmode="decimal" id="vize-score" placeholder="Not (Örn: 75,5)" required>
+                        <input type="number" id="vize-weight" value="30" min="0" max="100" required>
+                    </div>
+
+                    <label for="quiz-score">Kısa Sınav / Ödev Notu &amp; Oranı (%) (Opsiyonel):</label>
+                    <div class="input-row">
+                        <input type="text" inputmode="decimal" id="quiz-score" placeholder="Not (Yoksa boş bırakın)">
+                        <input type="number" id="quiz-weight" value="20" min="0" max="100" required>
+                    </div>
+
+                    <label for="final-score">Final Notu &amp; Oranı (%) (Boş bırakırsanız gereken notu hesaplar):</label>
+                    <div class="input-row">
+                        <input type="text" inputmode="decimal" id="final-score" placeholder="Not (Örn: 60,5)">
+                        <input type="number" id="final-weight" value="50" min="0" max="100" required>
+                    </div>
+
+                    <button type="submit">Hesapla ve Listeye Ekle</button>
+                </form>
+
+
+                <!-- Dynamic Result Box -->
+                <div id="result-box" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- Start Saved Courses Section -->
+        <section id="courses" class="section">
+            <div class="container">
+                <h2 class="section-title">Hesaplanan Derslerim</h2>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ders Adı</th>
+                            <th>Vize</th>
+                            <th>Final</th>
+                            <th>Ortalama</th>
+                            <th>Harf Notu</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courses-body">
+                        <tr id="empty-row">
+                            <td colspan="7" class="empty-msg">Henüz hesaplanan bir ders yok. Yukarıdan yeni bir ders ekleyin.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Start Grading Scale Section -->
+        <section id="scale" class="section">
+            <div class="container">
+                <h2 class="section-title">Harf Notu Tablosu</h2>
+
+                <table class="data-table scale-table">
+                    <thead>
+                        <tr>
+                            <th>Puan Aralığı</th>
+                            <th>Harf Notu</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>90 - 100</td><td>AA</td><td>Geçti</td></tr>
+                        <tr><td>85 - 89</td><td>BA</td><td>Geçti</td></tr>
+                        <tr><td>80 - 84</td><td>BB</td><td>Geçti</td></tr>
+                        <tr><td>75 - 79</td><td>CB</td><td>Geçti</td></tr>
+                        <tr><td>65 - 74</td><td>CC</td><td>Geçti</td></tr>
+                        <tr><td>58 - 64</td><td>DC</td><td>Şartlı Geçti</td></tr>
+                        <tr><td>50 - 57</td><td>DD</td><td>Şartlı Geçti</td></tr>
+                        <tr><td>0 - 49</td><td>FF</td><td>Kaldı</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Start Footer -->
+    <footer class="footer">
+        <p>&copy; <span id="year"></span> Student Hub - Üniversite Not Hesaplayıcı</p>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
